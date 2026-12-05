@@ -19,6 +19,7 @@ FMT = "%Y-%m-%dT%H:%M"
 def test_the_example_chats_run_through_the_real_app(settings, db):
     settings.admin_password, settings.secret_key = "password-for-this-test", "k"
     settings.whatsapp_simulator = True
+    settings.admin_cookie_secure = True                             # as on the hosted site
 
     done = seed(settings, DemoProvider())
 

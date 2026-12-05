@@ -1,0 +1,12 @@
+# Keep secrets, local data and dev files out of the image.
+.env
+.env.*
+.git
+.venv
+.pytest_cache
+**/__pycache__
+data/*.db
+data/*.db-*
+docs
+tests
+.claude

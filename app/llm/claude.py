@@ -23,8 +23,11 @@ from .base import ExecuteTool, LLMError, TurnResult
 log = logging.getLogger(__name__)
 
 # Models with "preserved thinking" (thinking blocks bound to the conversation).
-PRESERVED_THINKING_MODELS = {"claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-1", "claude-fable-5-2"}
+PRESERVED_THINKING_MODELS = {
+    "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5", "claude-fable-5-1", "claude-fable-5-2",
+}
 # Models that accept the server-side refusal fallback (`fallbacks: "default"`).
+# Claude Haiku 5.5 has none: a decline there ends as a plain refusal.
 SERVER_FALLBACK_MODELS = {"claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-1", "claude-fable-5-2"}
 
 MAX_TOOL_ROUNDS = 6

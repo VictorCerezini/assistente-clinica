@@ -16,6 +16,8 @@ from .scheduling import FMT
 from .whatsapp import CHANNEL as WHATSAPP, WhatsAppError, contact_label
 
 MAX_AGENT_REPLY_CHARS = 2000
+# Headers that hosting proxies use for the visitor's address.
+FORWARDING_HEADERS = ("x-forwarded-for", "x-real-ip", "true-client-ip", "cf-connecting-ip", "fly-client-ip")
 
 
 class LoginBody(BaseModel):
@@ -101,6 +103,19 @@ def build_admin_router() -> APIRouter:
             "conversations_today": db.count_conversations_since(midnight_utc),
             "messages_today": db.usage_count(now.date().isoformat(), "global"),
             "daily_message_limit": settings.daily_message_limit,
+        }
+
+    @protected.get("/request-info")
+    def request_info(request: Request) -> dict[str, Any]:
+        """What this request looks like when it reaches the app, to pick
+        CLIENT_IP_HEADER on a new host: open it in the browser while logged in
+        and see which header holds your own IP."""
+        settings = _state(request).settings
+        return {
+            "socket_address": request.client.host if request.client else None,
+            "headers": {name: request.headers.get(name) for name in FORWARDING_HEADERS},
+            "client_ip_header": settings.client_ip_header or None,
+            "visitor_key_used_for_limits": client_key(request, settings.client_ip_header),
         }
 
     @protected.get("/conversations")

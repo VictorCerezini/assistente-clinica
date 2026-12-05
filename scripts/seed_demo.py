@@ -2,6 +2,7 @@
 
     uv run python scripts/seed_demo.py               # the database set in .env
     uv run python scripts/seed_demo.py --db demo.db  # another database file
+    python scripts/seed_demo.py --if-empty           # only if there are no chats yet
 
 The AI's replies follow a fixed script, so no API key is needed and nothing is
 spent. Everything else is real: the chat and simulator routes, the tools that
@@ -305,7 +306,8 @@ def seed(settings: Settings, provider: DemoProvider, names: list[str] | None = N
     first, second = plan_days(settings, app.state.db, app.state.kb)
     chats = build_chats(first, second)
     done: dict[str, str] = {}
-    with TestClient(app, headers=PANEL_HEADERS) as client:
+    # An https address, so the login cookie comes back even when ADMIN_COOKIE_SECURE=true.
+    with TestClient(app, base_url="https://testserver", headers=PANEL_HEADERS) as client:
         client.post("/api/admin/login", json={"password": settings.admin_password}).raise_for_status()
         for name in names or list(chats):
             done[name] = run_chat(client, provider, chats[name])
@@ -315,9 +317,14 @@ def seed(settings: Settings, provider: DemoProvider, names: list[str] | None = N
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--db", type=Path, help="database file (default: DATABASE_PATH from .env)")
+    parser.add_argument("--if-empty", action="store_true",
+                        help="do nothing if the database already has chats (for a server's start-up)")
     args = parser.parse_args()
 
     settings = demo_settings(args.db.resolve() if args.db else None)
+    if args.if_empty and Database(settings.database_path).list_conversations(limit=1):
+        print("The database already has chats; no examples added.")
+        return
     # Today's demo traffic, or an earlier run, shouldn't stop the examples.
     settings.daily_message_limit = settings.daily_messages_per_ip = 100_000
     settings.max_bookings_per_phone = settings.max_bookings_per_conversation = 100_000

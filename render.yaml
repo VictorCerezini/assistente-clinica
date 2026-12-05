@@ -1,0 +1,45 @@
+# Render Blueprint: Render reads this file and creates the web service.
+# Dashboard: New > Blueprint > pick this repository. Render then asks for the
+# values marked "sync: false" (they never go into Git).
+#
+# The free plan sleeps after 15 minutes without visits (the next visit waits
+# about a minute) and has no lasting disk: chats, bookings and panel edits
+# start over at each restart. For a demo that is fine.
+services:
+  - type: web
+    name: assistente-clinica
+    runtime: docker
+    plan: free
+    region: virginia
+    healthCheckPath: /api/health
+    envVars:
+      - key: LLM_PROVIDER
+        value: claude
+      - key: CLAUDE_MODEL
+        value: claude-haiku-5-5
+      - key: CLAUDE_EFFORT
+        value: low
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      # Demo limits: they cap what the API can cost per day.
+      - key: DAILY_MESSAGE_LIMIT
+        value: "300"
+      - key: DAILY_MESSAGES_PER_IP
+        value: "40"
+      - key: DEMO_BOOKING_TTL_HOURS
+        value: "24"
+      # Panel: the password is typed in Render's dashboard; the cookie key is random.
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_COOKIE_SECURE
+        value: "true"
+      # CLIENT_IP_HEADER (which header holds the visitor's IP) is added after the
+      # first deploy: log in to the panel, open /api/admin/request-info and use
+      # the header that shows your own IP.
+      - key: WHATSAPP_SIMULATOR
+        value: "true"
+      # Fill a fresh database with example chats, so the panel isn't empty.
+      - key: SEED_DEMO
+        value: "true"

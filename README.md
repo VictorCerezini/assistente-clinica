@@ -105,9 +105,33 @@ Todas as opções estão comentadas no [`.env.example`](.env.example). As princi
 | `ADMIN_COOKIE_SECURE` | `true` quando o site roda em HTTPS |
 | `CLIENT_IP_HEADER` | Quando o site fica atrás do servidor da hospedagem (proxy): o cabeçalho com o IP do visitante (ex.: `x-forwarded-for`) |
 | `WHATSAPP_*` | Dados do app da Meta (veja abaixo) e a página de simulação |
+| `SEED_DEMO` | Só no Docker: cria as conversas de exemplo quando o banco está vazio |
 | `DATABASE_PATH`, `KNOWLEDGE_PATH` | Onde ficam o banco e a base de conhecimento |
 
 A base de conhecimento fica em [`data/knowledge.json`](data/knowledge.json) e também pode ser editada pelo painel, na aba "Respostas da IA".
+
+## Publicar na internet (de graça)
+
+O projeto já vem pronto para o plano gratuito do [Render](https://render.com), com os arquivos `Dockerfile` e `render.yaml`:
+
+1. Coloque o código num repositório seu no GitHub.
+2. No Render, vá em **New > Blueprint** e escolha o repositório.
+3. O Render pede dois valores, que ficam só lá: `ANTHROPIC_API_KEY` (uma chave criada no [Claude Console](https://platform.claude.com/)) e `ADMIN_PASSWORD` (a senha do painel).
+4. Espere o primeiro deploy e abra o endereço que o Render mostrar (`https://<nome>.onrender.com`).
+5. Entre no painel e abra `/api/admin/request-info`. Veja qual cabeçalho mostra o seu IP e coloque o nome dele em `CLIENT_IP_HEADER` (no Render, em **Environment**). Assim o limite por visitante e o bloqueio de login funcionam direito.
+
+Como o plano gratuito funciona:
+
+- O site dorme depois de 15 minutos sem visitas. A próxima visita espera cerca de 1 minuto.
+- Nada fica guardado: conversas, agendamentos e mudanças feitas no painel começam do zero a cada reinício. Com `SEED_DEMO=true`, as conversas de exemplo voltam a cada início.
+- Os limites de mensagens (`DAILY_MESSAGE_LIMIT` e os outros) definem o gasto máximo com a API por dia.
+
+Também roda em qualquer serviço que aceite Docker:
+
+```powershell
+docker build -t assistente-clinica .
+docker run -p 8000:8000 --env-file .env assistente-clinica
+```
 
 ## Ligar a um WhatsApp de verdade
 
@@ -150,8 +174,10 @@ app/
   static/         site, chat, simulador e painel (HTML, CSS, JS)
 data/knowledge.json   base de conhecimento da clínica fictícia
 docs/                 diagrama, imagens e vídeo
-scripts/              diagrama, dados de exemplo e captura das imagens
+scripts/              diagrama, dados de exemplo, captura das imagens e início no servidor
 tests/                testes automáticos
+Dockerfile            imagem para hospedar
+render.yaml           configuração do Render (plano gratuito)
 ```
 
 ## Segurança

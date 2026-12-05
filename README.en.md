@@ -105,9 +105,33 @@ Every option is explained in [`.env.example`](.env.example). The main ones:
 | `ADMIN_COOKIE_SECURE` | `true` when the site runs on HTTPS |
 | `CLIENT_IP_HEADER` | When the site sits behind the host's server (a proxy): the header with the visitor's IP (e.g. `x-forwarded-for`) |
 | `WHATSAPP_*` | Your Meta app's details (see below) and the simulator page |
+| `SEED_DEMO` | Docker only: creates the example chats when the database is empty |
 | `DATABASE_PATH`, `KNOWLEDGE_PATH` | Where the database and the knowledge base live |
 
 The knowledge base is [`data/knowledge.json`](data/knowledge.json). It can also be edited in the panel, on the "Respostas da IA" (AI answers) tab.
+
+## Put it online (free)
+
+The project is ready for [Render](https://render.com)'s free plan, with the `Dockerfile` and `render.yaml` files:
+
+1. Put the code in a GitHub repository of your own.
+2. On Render, go to **New > Blueprint** and pick the repository.
+3. Render asks for two values, which stay on Render only: `ANTHROPIC_API_KEY` (a key made in the [Claude Console](https://platform.claude.com/)) and `ADMIN_PASSWORD` (the panel password).
+4. Wait for the first deploy and open the address Render shows (`https://<name>.onrender.com`).
+5. Log in to the panel and open `/api/admin/request-info`. See which header shows your IP and put its name in `CLIENT_IP_HEADER` (on Render, under **Environment**). That way the per-visitor limit and the login lockout work properly.
+
+How the free plan behaves:
+
+- The site sleeps after 15 minutes without visits. The next visit waits about a minute.
+- Nothing is kept: chats, bookings and panel edits start over at each restart. With `SEED_DEMO=true`, the example chats come back at each start.
+- The message limits (`DAILY_MESSAGE_LIMIT` and the others) set the most the API can cost per day.
+
+It also runs on any service that takes Docker:
+
+```powershell
+docker build -t assistente-clinica .
+docker run -p 8000:8000 --env-file .env assistente-clinica
+```
 
 ## Connect a real WhatsApp number
 
@@ -150,8 +174,10 @@ app/
   static/         website, chat, simulator and panel (HTML, CSS, JS)
 data/knowledge.json   knowledge base of the fictional clinic
 docs/                 diagram, screenshots and video
-scripts/              diagram, example data and screenshot capture
+scripts/              diagram, example data, screenshot capture and server start-up
 tests/                automated tests
+Dockerfile            image for hosting
+render.yaml           Render settings (free plan)
 ```
 
 ## Security

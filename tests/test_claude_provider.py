@@ -100,9 +100,18 @@ def test_request_shape_for_opus():
     assert "tool_choice" not in params
 
 
-def test_haiku_gets_no_beta_features():
+def test_haiku_5_5_drops_stale_thinking_but_has_no_fallback():
     client = FakeClient([message("end_turn", [{"type": "text", "text": "Oi"}])])
     run(ClaudeProvider("claude-haiku-5-5", "low", client=client))
+    params = client.requests[0]
+    assert params["thinking"] == {"type": "adaptive", "block_binding": {"prefix_mismatch_behavior": "drop_block"}}
+    assert params["betas"] == ["thinking-binding-controls-2026-08-01"]
+    assert "fallbacks" not in params
+
+
+def test_older_models_get_no_beta_features():
+    client = FakeClient([message("end_turn", [{"type": "text", "text": "Oi"}])])
+    run(ClaudeProvider("claude-haiku-4-5", "low", client=client))
     params = client.requests[0]
     assert "betas" not in params
     assert "fallbacks" not in params
