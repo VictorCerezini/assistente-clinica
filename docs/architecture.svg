@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img">
+<title>How it works</title>
+<defs>
+<marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f5c5c"/></marker>
+<style>
+text { font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1c2626; text-anchor: middle; }
+.title { font-size: 16px; font-weight: 700; fill: #0b3f40; }
+.sub { font-size: 13px; fill: #5d6b6a; }
+.label { font-size: 12.5px; fill: #0f5c5c; font-weight: 600; }
+.heading { font-size: 26px; font-weight: 700; fill: #0b3f40; text-anchor: start; }
+.server { font-size: 14px; font-weight: 700; fill: #0f5c5c; text-anchor: start; letter-spacing: .02em; }
+</style>
+</defs>
+<rect width="1200" height="760" fill="#ffffff"/>
+<text x="30" y="40" class="heading">How it works</text>
+<rect x="440" y="62" width="500" height="670" rx="20" fill="#f2f8f6" stroke="#dbe5e2" stroke-width="2"/>
+<text x="462" y="90" class="server">Server · Python + FastAPI</text>
+<rect x="30" y="105" width="185" height="96" rx="14" fill="#f7f3ec" stroke="#d9cbb4" stroke-width="2"/>
+<text x="122.5" y="137" class="title" >Patient on the website</text>
+<text x="122.5" y="161" class="sub">chat in the page corner</text>
+<rect x="30" y="285" width="185" height="96" rx="14" fill="#f7f3ec" stroke="#d9cbb4" stroke-width="2"/>
+<text x="122.5" y="317" class="title" >Patient on WhatsApp</text>
+<text x="122.5" y="341" class="sub">the clinic&#x27;s number</text>
+<rect x="30" y="465" width="185" height="96" rx="14" fill="#f7f3ec" stroke="#d9cbb4" stroke-width="2"/>
+<text x="122.5" y="497" class="title" >Clinic staff</text>
+<text x="122.5" y="521" class="sub">/admin panel</text>
+<rect x="247" y="285" width="183" height="96" rx="14" fill="#fff4e8" stroke="#e9964c" stroke-width="2"/>
+<text x="338.5" y="317" class="title" >WhatsApp Cloud API</text>
+<text x="338.5" y="341" class="sub">Meta&#x27;s official API</text>
+<text x="338.5" y="359" class="sub">in and out</text>
+<rect x="465" y="105" width="200" height="96" rx="14" fill="#ffffff" stroke="#1f8a84" stroke-width="2"/>
+<text x="565.0" y="137" class="title" font-family="Consolas, 'Cascadia Mono', monospace">/api/chat</text>
+<text x="565.0" y="161" class="sub">website chat messages</text>
+<rect x="465" y="285" width="200" height="96" rx="14" fill="#ffffff" stroke="#1f8a84" stroke-width="2"/>
+<text x="565.0" y="317" class="title" font-family="Consolas, 'Cascadia Mono', monospace">/webhooks/whatsapp</text>
+<text x="565.0" y="341" class="sub">signature checked</text>
+<text x="565.0" y="359" class="sub">answers 200 at once</text>
+<rect x="465" y="465" width="200" height="96" rx="14" fill="#ffffff" stroke="#1f8a84" stroke-width="2"/>
+<text x="565.0" y="497" class="title" font-family="Consolas, 'Cascadia Mono', monospace">/api/admin</text>
+<text x="565.0" y="521" class="sub">password login</text>
+<text x="565.0" y="539" class="sub">signed cookie</text>
+<rect x="712" y="195" width="205" height="116" rx="14" fill="#e3f2ef" stroke="#0f5c5c" stroke-width="2"/>
+<text x="814.5" y="227" class="title" >Assistant</text>
+<text x="814.5" y="251" class="sub">usage limits · history</text>
+<text x="814.5" y="269" class="sub">one lock per chat</text>
+<rect x="712" y="355" width="205" height="106" rx="14" fill="#e3f2ef" stroke="#0f5c5c" stroke-width="2"/>
+<text x="814.5" y="387" class="title" >Tools</text>
+<text x="814.5" y="411" class="sub">free slots · book a visit</text>
+<text x="814.5" y="429" class="sub">call a person</text>
+<rect x="465" y="598" width="200" height="116" rx="14" fill="#ffffff" stroke="#5d6b6a" stroke-width="2"/>
+<text x="565.0" y="630" class="title" font-family="Consolas, 'Cascadia Mono', monospace">knowledge.json</text>
+<text x="565.0" y="654" class="sub">services · prices · hours</text>
+<text x="565.0" y="672" class="sub">insurance · FAQ</text>
+<rect x="712" y="598" width="205" height="116" rx="14" fill="#ffffff" stroke="#5d6b6a" stroke-width="2"/>
+<text x="814.5" y="630" class="title" >SQLite</text>
+<text x="814.5" y="654" class="sub">chats · messages · bookings</text>
+<text x="814.5" y="672" class="sub">handoffs · usage</text>
+<rect x="975" y="195" width="200" height="116" rx="14" fill="#fff4e8" stroke="#e9964c" stroke-width="2"/>
+<text x="1075.0" y="227" class="title" >Claude</text>
+<text x="1075.0" y="251" class="sub">Anthropic API</text>
+<text x="1075.0" y="269" class="sub">uses the tools</text>
+<path d="M215,153 L463,153" fill="none" stroke="#0f5c5c" stroke-width="2" marker-end="url(#head)"/>
+<path d="M217,333 L245,333" fill="none" stroke="#0f5c5c" stroke-width="2" marker-end="url(#head)" marker-start="url(#head)"/>
+<path d="M432,333 L463,333" fill="none" stroke="#0f5c5c" stroke-width="2" marker-end="url(#head)" marker-start="url(#head)"/>
+<path d="M215,513 L463,513" fill="none" stroke="#0f5c5c" stroke-width="2" marker-end="url(#head)"/>
+<path d="M665,153 C690,153 690,235 710,235" fill="none" stroke="#0f5c5c" stroke-width="2" marker-end="url(#head)"/>
+<path d="M665,333 C690,333 690,275 710,275" fill="none" stroke="#0f5c5c" stroke-width="2" marker-end="url(#head)"/>
+<path d="M917,253 L973,253" fill="none" stroke="#0f5c5c" stroke-width="2" marker-end="url(#head)" marker-start="url(#head)"/>
+<text x="945" y="242" class="label">tool use</text>
+<path d="M814,311 L814,353" fill="none" stroke="#0f5c5c" stroke-width="2" marker-end="url(#head)"/>
+<path d="M814,461 L814,596" fill="none" stroke="#0f5c5c" stroke-width="2" marker-end="url(#head)"/>
+<path d="M565,561 L565,596" fill="none" stroke="#0f5c5c" stroke-width="2" marker-end="url(#head)"/>
+<text x="590" y="583" class="label">edits</text>
+<path d="M665,530 L770,530 L770,596" fill="none" stroke="#0f5c5c" stroke-width="2" marker-end="url(#head)"/>
+<path d="M665,656 L692,656 L692,300 L710,300" fill="none" stroke="#0f5c5c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#head)"/>
+<path d="M490,463 L490,420 L338,420 L338,383" fill="none" stroke="#0f5c5c" stroke-width="2" marker-end="url(#head)"/>
+<text x="414" y="410" class="label">staff replies</text>
+<text x="684" y="420" class="label" transform="rotate(-90 684 420)">knowledge base</text>
+</svg>

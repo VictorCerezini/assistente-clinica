@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>Clínica Odontológica Vila Aurora (fictícia) · Assistente com IA</title>
+  <meta name="description" content="Demonstração de um assistente de atendimento com IA para uma clínica odontológica fictícia: tira dúvidas, agenda consultas e chama um atendente.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f5c5c'/%3E%3Cpath d='M20 18c-5 0-8 4-8 9 0 6 3 10 4 16 1 5 2 9 5 9s3-6 5-10c1-2 2-3 6-3s5 1 6 3c2 4 2 10 5 10s4-4 5-9c1-6 4-10 4-16 0-5-3-9-8-9-4 0-6 2-12 2s-8-2-12-2z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="demo-banner" role="note">
+    Clínica fictícia. Esta página demonstra um assistente de atendimento com IA. Experimente o chat no canto da tela.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="#">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16"/><path d="M20 18c-5 0-8 4-8 9 0 6 3 10 4 16 1 5 2 9 5 9s3-6 5-10c1-2 2-3 6-3s5 1 6 3c2 4 2 10 5 10s4-4 5-9c1-6 4-10 4-16 0-5-3-9-8-9-4 0-6 2-12 2s-8-2-12-2z"/></svg>
+        <span><strong data-clinic="short-name">Vila Aurora</strong><small>Odontologia</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Seções">
+        <a href="#servicos">Serviços</a>
+        <a href="#horarios">Horários</a>
+        <a href="#convenios">Convênios</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <button class="btn btn-primary btn-small" type="button" data-open-chat>Agendar pelo chat</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Clínica geral, estética e tratamento de canal</p>
+          <h1>Cuidado com o seu sorriso, sem pressa e sem susto.</h1>
+          <p class="lead">Tire dúvidas sobre preços, convênios e horários, ou marque sua consulta agora mesmo com a nossa assistente virtual. Se precisar, ela chama uma pessoa da equipe.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" data-open-chat>Conversar com a assistente</button>
+            <a class="btn btn-ghost" href="#servicos">Ver serviços e preços</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="O que a assistente faz">
+          <div class="hero-card-head">
+            <span class="avatar" aria-hidden="true">A</span>
+            <div>
+              <strong>Aurora</strong>
+              <small>assistente virtual · responde na hora</small>
+            </div>
+          </div>
+          <ul class="checklist">
+            <li>Responde só com as informações da clínica</li>
+            <li>Mostra horários livres e agenda a consulta</li>
+            <li>Passa para um atendente quando você pedir</li>
+            <li>Também atende pelo WhatsApp <a class="inline-link" href="/whatsapp" data-whatsapp-demo hidden>ver simulação</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="servicos" class="section">
+      <div class="container">
+        <h2>Serviços e preços</h2>
+        <p class="section-lead">Valores de referência. O plano de tratamento é definido na consulta de avaliação.</p>
+        <div class="cards" data-services></div>
+      </div>
+    </section>
+
+    <section id="horarios" class="section section-tint">
+      <div class="container two-col">
+        <div>
+          <h2>Horários</h2>
+          <table class="hours" data-hours></table>
+        </div>
+        <div>
+          <h2>Onde estamos</h2>
+          <p data-clinic="address"></p>
+          <p data-clinic="phone"></p>
+          <ul class="plain" data-clinic="dentists"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="convenios" class="section">
+      <div class="container two-col">
+        <div>
+          <h2>Convênios</h2>
+          <ul class="pills" data-plans></ul>
+          <p class="muted" data-plans-note></p>
+        </div>
+        <div>
+          <h2>Formas de pagamento</h2>
+          <ul class="plain" data-payment></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="duvidas" class="section section-tint">
+      <div class="container narrow">
+        <h2>Dúvidas frequentes</h2>
+        <div class="faq" data-faq></div>
+        <p class="muted center">Não achou sua dúvida? <button class="link-button" type="button" data-open-chat>Pergunte no chat.</button></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p><strong>Clínica Odontológica Vila Aurora</strong> é fictícia: nomes, endereço, telefone e convênios foram inventados para esta demonstração.</p>
+      <p>Projeto de portfólio: assistente de atendimento com IA (Python, FastAPI, Claude).</p>
+    </div>
+  </footer>
+
+  <!-- Chat widget -->
+  <button class="chat-launcher" type="button" data-open-chat aria-controls="chat-panel" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"/></svg>
+    <span>Fale com a Aurora</span>
+  </button>
+
+  <section id="chat-panel" class="chat-panel" role="dialog" aria-label="Chat com a assistente virtual" hidden>
+    <header class="chat-head">
+      <span class="avatar" aria-hidden="true">A</span>
+      <div class="chat-title">
+        <strong>Aurora</strong>
+        <small data-chat-status>assistente virtual</small>
+      </div>
+      <button class="chat-new" type="button" data-new-chat title="Começar uma nova conversa">Nova conversa</button>
+      <button class="chat-close" type="button" data-close-chat aria-label="Fechar o chat">&times;</button>
+    </header>
+    <div class="chat-log" data-chat-log aria-live="polite"></div>
+    <div class="chat-suggestions" data-suggestions>
+      <button type="button">Quais convênios vocês aceitam?</button>
+      <button type="button">Quero agendar uma limpeza</button>
+      <button type="button">Quanto custa o clareamento?</button>
+      <button type="button">Quero falar com uma pessoa</button>
+    </div>
+    <form class="chat-form" data-chat-form>
+      <label class="sr-only" for="chat-input">Sua mensagem</label>
+      <textarea id="chat-input" rows="1" placeholder="Escreva sua mensagem…" maxlength="800" required></textarea>
+      <button class="chat-send" type="submit" aria-label="Enviar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6l.1 6.5L15 12l-11.5 1.9z"/></svg>
+      </button>
+    </form>
+    <p class="chat-foot">Demonstração com IA. Não envie dados sensíveis.</p>
+  </section>
+
+  <script src="/static/chat.js" defer></script>
+</body>
+</html>

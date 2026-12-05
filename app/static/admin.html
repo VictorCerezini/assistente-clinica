@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Painel · Clínica Vila Aurora (fictícia)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f5c5c'/%3E%3Cpath d='M20 18c-5 0-8 4-8 9 0 6 3 10 4 16 1 5 2 9 5 9s3-6 5-10c1-2 2-3 6-3s5 1 6 3c2 4 2 10 5 10s4-4 5-9c1-6 4-10 4-16 0-5-3-9-8-9-4 0-6 2-12 2s-8-2-12-2z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/admin.css">
+</head>
+<body class="admin">
+  <!-- Login -->
+  <main class="login" data-view="login" hidden>
+    <form class="login-card" data-login-form>
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16"/><path d="M20 18c-5 0-8 4-8 9 0 6 3 10 4 16 1 5 2 9 5 9s3-6 5-10c1-2 2-3 6-3s5 1 6 3c2 4 2 10 5 10s4-4 5-9c1-6 4-10 4-16 0-5-3-9-8-9-4 0-6 2-12 2s-8-2-12-2z"/></svg>
+      <h1>Painel da clínica</h1>
+      <p class="muted" data-login-hint>Conversas, agenda e respostas da assistente.</p>
+      <label for="admin-password">Senha</label>
+      <input id="admin-password" type="password" autocomplete="current-password" required>
+      <button class="btn btn-primary" type="submit">Entrar</button>
+      <p class="form-error" data-login-error role="alert"></p>
+    </form>
+  </main>
+
+  <!-- Panel -->
+  <div class="panel" data-view="panel" hidden>
+    <header class="panel-header">
+      <div class="panel-brand">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16"/><path d="M20 18c-5 0-8 4-8 9 0 6 3 10 4 16 1 5 2 9 5 9s3-6 5-10c1-2 2-3 6-3s5 1 6 3c2 4 2 10 5 10s4-4 5-9c1-6 4-10 4-16 0-5-3-9-8-9-4 0-6 2-12 2s-8-2-12-2z"/></svg>
+        <span><strong>Vila Aurora</strong><small>Painel</small></span>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Seções do painel">
+        <button role="tab" type="button" data-tab="conversations" aria-selected="true">Conversas</button>
+        <button role="tab" type="button" data-tab="bookings" aria-selected="false">Agenda</button>
+        <button role="tab" type="button" data-tab="knowledge" aria-selected="false">Respostas da IA</button>
+      </nav>
+      <div class="panel-actions">
+        <a class="btn btn-ghost btn-small" href="/" target="_blank" rel="noopener">Ver o site</a>
+        <button class="btn btn-ghost btn-small" type="button" data-logout>Sair</button>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Resumo">
+      <div class="stat stat-alert"><span data-stat="open_handoffs">–</span><small>aguardando atendente</small></div>
+      <div class="stat"><span data-stat="upcoming_bookings">–</span><small>consultas marcadas</small></div>
+      <div class="stat"><span data-stat="conversations_today">–</span><small>conversas hoje</small></div>
+      <div class="stat"><span data-stat="messages_today">–</span><small>mensagens para a IA hoje</small></div>
+    </section>
+
+    <!-- Conversations -->
+    <section class="tab-panel" data-panel="conversations" role="tabpanel">
+      <div class="convo-layout">
+        <aside class="convo-list-wrap">
+          <div class="chips" role="group" aria-label="Filtrar conversas">
+            <button type="button" data-filter="" aria-pressed="true">Todas</button>
+            <button type="button" data-filter="human" aria-pressed="false">Com atendente</button>
+            <button type="button" data-filter="bot" aria-pressed="false">Com a IA</button>
+          </div>
+          <ul class="convo-list" data-convo-list></ul>
+          <p class="empty" data-convo-empty hidden>Nenhuma conversa ainda. Abra o site e mande uma mensagem para a assistente.</p>
+        </aside>
+
+        <article class="convo-detail" data-convo-detail>
+          <div class="empty-detail" data-detail-empty>
+            <p>Escolha uma conversa para ver as mensagens.</p>
+          </div>
+          <div class="detail-body" data-detail-body hidden>
+            <header class="detail-head">
+              <div>
+                <h2 data-detail-title>Conversa</h2>
+                <p class="muted" data-detail-meta></p>
+              </div>
+              <div class="detail-actions">
+                <button class="btn btn-ghost btn-small" type="button" data-take-over>Assumir conversa</button>
+                <button class="btn btn-primary btn-small" type="button" data-return-bot>Devolver para a IA</button>
+              </div>
+            </header>
+            <div class="handoff-banner" data-handoff-banner hidden></div>
+            <div class="detail-log" data-detail-log aria-live="polite"></div>
+            <div class="detail-bookings" data-detail-bookings hidden></div>
+            <form class="reply-form" data-reply-form>
+              <label class="sr-only" for="reply-input">Responder como atendente</label>
+              <textarea id="reply-input" rows="2" maxlength="2000" placeholder="Responder como atendente… (a IA para de responder nesta conversa)"></textarea>
+              <button class="btn btn-primary" type="submit">Enviar</button>
+            </form>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bookings -->
+    <section class="tab-panel" data-panel="bookings" role="tabpanel" hidden>
+      <div class="section-head">
+        <h2>Agenda</h2>
+        <div class="chips" role="group" aria-label="Período">
+          <button type="button" data-scope="upcoming" aria-pressed="true">A partir de hoje</button>
+          <button type="button" data-scope="all" aria-pressed="false">Todas</button>
+        </div>
+      </div>
+      <div data-bookings></div>
+      <p class="empty" data-bookings-empty hidden>Nenhuma consulta marcada.</p>
+    </section>
+
+    <!-- Knowledge base editor -->
+    <section class="tab-panel" data-panel="knowledge" role="tabpanel" hidden>
+      <div class="section-head">
+        <div>
+          <h2>Respostas da IA</h2>
+          <p class="muted">A assistente responde só com o que está aqui. As mudanças valem para a próxima mensagem.</p>
+        </div>
+      </div>
+      <form class="kb-form" data-kb-form novalidate>
+        <fieldset>
+          <legend>Clínica</legend>
+          <div class="grid-2">
+            <label>Nome da clínica <input data-kb="clinic.name" required></label>
+            <label>Nome da assistente <input data-kb="clinic.assistant_name"></label>
+            <label class="span-2">Frase de apresentação <input data-kb="clinic.tagline"></label>
+            <label class="span-2">Endereço <input data-kb="clinic.address"></label>
+            <label>Telefone <input data-kb="clinic.phone"></label>
+            <label>E-mail <input data-kb="clinic.email"></label>
+            <label class="span-2">Dentistas (um por linha) <textarea rows="2" data-kb-lines="clinic.dentists"></textarea></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Horários</legend>
+          <p class="hint">Escreva os horários de cada dia assim: <code>08:00-12:00, 13:00-18:00</code>. Deixe vazio para dia fechado.</p>
+          <div class="grid-2" data-hours-inputs></div>
+          <div class="grid-3">
+            <label>Intervalo da agenda (min) <input type="number" min="5" step="5" data-kb-number="hours.slot_minutes"></label>
+            <label>Agendar com até (dias) <input type="number" min="1" data-kb-number="hours.booking_window_days"></label>
+            <label>Antecedência mínima (min) <input type="number" min="0" step="15" data-kb-number="hours.min_notice_minutes"></label>
+          </div>
+          <label>Datas fechadas (AAAA-MM-DD, uma por linha) <textarea rows="2" data-kb-lines="hours.closed_dates"></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Serviços e preços</legend>
+          <div data-services-editor></div>
+          <button class="btn btn-ghost btn-small" type="button" data-add-service>+ Adicionar serviço</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Pagamento e convênios</legend>
+          <div class="grid-2">
+            <label>Formas de pagamento (uma por linha) <textarea rows="4" data-kb-lines="payment.methods"></textarea></label>
+            <label>Convênios aceitos (um por linha) <textarea rows="4" data-kb-lines="payment.insurance_plans"></textarea></label>
+            <label class="span-2">Observação sobre convênios <textarea rows="2" data-kb="payment.insurance_note"></textarea></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Perguntas frequentes</legend>
+          <div data-faq-editor></div>
+          <button class="btn btn-ghost btn-small" type="button" data-add-faq>+ Adicionar pergunta</button>
+        </fieldset>
+
+        <div class="save-bar">
+          <span class="save-status" data-save-status role="status"></span>
+          <button class="btn btn-ghost" type="button" data-kb-reset>Descartar mudanças</button>
+          <button class="btn btn-primary" type="submit">Salvar alterações</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <template id="service-row">
+    <div class="editor-row service-row">
+      <div class="grid-service">
+        <label>Nome <input data-field="name" required></label>
+        <label>Duração (min) <input type="number" min="5" step="5" data-field="duration_minutes" required></label>
+        <label>Preço <input data-field="price" required></label>
+        <label class="span-3">Descrição <textarea rows="2" data-field="description"></textarea></label>
+      </div>
+      <div class="row-foot">
+        <small class="muted" data-field-id></small>
+        <button class="link-button danger" type="button" data-remove>Remover</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="faq-row">
+    <div class="editor-row">
+      <label>Pergunta <input data-field="question" required></label>
+      <label>Resposta <textarea rows="2" data-field="answer" required></textarea></label>
+      <div class="row-foot"><span></span><button class="link-button danger" type="button" data-remove>Remover</button></div>
+    </div>
+  </template>
+
+  <script src="/static/admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>Simulação do WhatsApp · Clínica Vila Aurora (fictícia)</title>
+  <meta name="description" content="Veja como a assistente com IA da clínica fictícia atende pelo WhatsApp. Nada é enviado de verdade.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f5c5c'/%3E%3Cpath d='M20 18c-5 0-8 4-8 9 0 6 3 10 4 16 1 5 2 9 5 9s3-6 5-10c1-2 2-3 6-3s5 1 6 3c2 4 2 10 5 10s4-4 5-9c1-6 4-10 4-16 0-5-3-9-8-9-4 0-6 2-12 2s-8-2-12-2z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/whatsapp.css">
+</head>
+<body class="wa-page">
+  <main class="wa-layout">
+    <section class="wa-intro">
+      <a class="wa-back" href="/">← Voltar ao site da clínica</a>
+      <h1>A mesma assistente, no WhatsApp</h1>
+      <p>Esta é uma simulação. Cada mensagem passa pelo mesmo código que atende o WhatsApp de verdade (a API oficial da Meta), mas nada é enviado a nenhum telefone.</p>
+      <ul class="checklist">
+        <li>Respostas com a formatação do WhatsApp</li>
+        <li>Agenda consultas e pode usar o número do WhatsApp como telefone</li>
+        <li>Se você pedir uma pessoa, a equipe responde pelo painel e a mensagem chega aqui</li>
+      </ul>
+      <p class="wa-number">Seu número fictício: <strong data-number>–</strong></p>
+      <button class="btn btn-ghost btn-small" type="button" data-restart>Começar de novo com outro número</button>
+    </section>
+
+    <section class="wa-phone" aria-label="Conversa simulada no WhatsApp">
+      <header class="wa-head">
+        <span class="wa-avatar" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M20 18c-5 0-8 4-8 9 0 6 3 10 4 16 1 5 2 9 5 9s3-6 5-10c1-2 2-3 6-3s5 1 6 3c2 4 2 10 5 10s4-4 5-9c1-6 4-10 4-16 0-5-3-9-8-9-4 0-6 2-12 2s-8-2-12-2z"/></svg>
+        </span>
+        <div>
+          <strong>Clínica Vila Aurora</strong>
+          <small data-presence>conta comercial</small>
+        </div>
+      </header>
+
+      <div class="wa-log" data-log aria-live="polite">
+        <p class="wa-system">Clínica fictícia. As mensagens desta simulação ficam só neste site.</p>
+      </div>
+
+      <div class="wa-suggestions" data-suggestions>
+        <button type="button">Quanto custa uma limpeza?</button>
+        <button type="button">Vocês aceitam convênio?</button>
+        <button type="button">Quero marcar uma avaliação</button>
+      </div>
+
+      <form class="wa-form" data-form>
+        <label class="sr-only" for="wa-input">Mensagem</label>
+        <textarea id="wa-input" rows="1" maxlength="800" placeholder="Mensagem" autocomplete="off"></textarea>
+        <button class="wa-send" type="submit" aria-label="Enviar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/whatsapp.js" defer></script>
+</body>
+</html>

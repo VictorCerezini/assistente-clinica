@@ -1,0 +1,178 @@
+{
+  "clinic": {
+    "name": "Clínica Odontológica Vila Aurora",
+    "assistant_name": "Aurora",
+    "tagline": "Cuidado com o seu sorriso, sem pressa e sem susto.",
+    "disclaimer": "Clínica fictícia, criada para demonstrar um assistente de atendimento com IA.",
+    "address": "Rua das Acácias, 120, sala 3 - Centro, Cidade Exemplo - SP",
+    "phone": "(11) 4000-0000 (número fictício)",
+    "email": "contato@vilaaurora.example",
+    "dentists": [
+      "Dra. Helena Prado - clínica geral e estética",
+      "Dr. Rafael Lima - endodontia (canal) e cirurgia"
+    ]
+  },
+  "hours": {
+    "slot_minutes": 30,
+    "booking_window_days": 30,
+    "min_notice_minutes": 60,
+    "weekly": {
+      "monday": [
+        [
+          "08:00",
+          "12:00"
+        ],
+        [
+          "13:00",
+          "18:00"
+        ]
+      ],
+      "tuesday": [
+        [
+          "08:00",
+          "12:00"
+        ],
+        [
+          "13:00",
+          "18:00"
+        ]
+      ],
+      "wednesday": [
+        [
+          "08:00",
+          "12:00"
+        ],
+        [
+          "13:00",
+          "18:00"
+        ]
+      ],
+      "thursday": [
+        [
+          "08:00",
+          "12:00"
+        ],
+        [
+          "13:00",
+          "18:00"
+        ]
+      ],
+      "friday": [
+        [
+          "08:00",
+          "12:00"
+        ],
+        [
+          "13:00",
+          "18:00"
+        ]
+      ],
+      "saturday": [
+        [
+          "08:00",
+          "12:00"
+        ]
+      ],
+      "sunday": []
+    },
+    "closed_dates": [
+      "2026-12-25",
+      "2027-01-01"
+    ]
+  },
+  "services": [
+    {
+      "id": "avaliacao",
+      "name": "Consulta de avaliação",
+      "duration_minutes": 30,
+      "price": "R$ 120,00",
+      "description": "Primeira consulta: exame completo, orientação e plano de tratamento. O valor é abatido se você fizer o tratamento na clínica."
+    },
+    {
+      "id": "limpeza",
+      "name": "Limpeza (profilaxia) e aplicação de flúor",
+      "duration_minutes": 60,
+      "price": "R$ 180,00",
+      "description": "Remoção de placa e tártaro, polimento e flúor. Recomendada a cada 6 meses."
+    },
+    {
+      "id": "restauracao",
+      "name": "Restauração em resina",
+      "duration_minutes": 60,
+      "price": "a partir de R$ 220,00 por dente",
+      "description": "Tratamento de cáries e dentes lascados com resina da cor do dente. O valor final depende do tamanho da restauração."
+    },
+    {
+      "id": "clareamento",
+      "name": "Clareamento dental",
+      "duration_minutes": 60,
+      "price": "R$ 950,00 (consultório) ou R$ 750,00 (caseiro, com moldeira)",
+      "description": "Antes do clareamento é preciso uma consulta de avaliação para ver se ele é indicado para você."
+    },
+    {
+      "id": "canal",
+      "name": "Tratamento de canal",
+      "duration_minutes": 90,
+      "price": "a partir de R$ 800,00, valor final só depois da avaliação",
+      "description": "Feito pelo Dr. Rafael. Normalmente precisa de 1 a 3 sessões."
+    },
+    {
+      "id": "extracao",
+      "name": "Extração simples",
+      "duration_minutes": 60,
+      "price": "a partir de R$ 250,00",
+      "description": "Extração de dentes sem complicação. Siso e casos complexos precisam de avaliação antes."
+    },
+    {
+      "id": "infantil",
+      "name": "Consulta infantil (odontopediatria)",
+      "duration_minutes": 30,
+      "price": "R$ 120,00",
+      "description": "Atendimento para crianças a partir de 3 anos, com acompanhamento de um responsável."
+    }
+  ],
+  "payment": {
+    "methods": [
+      "Pix",
+      "cartão de débito",
+      "cartão de crédito em até 6x sem juros (acima de R$ 300,00)",
+      "dinheiro"
+    ],
+    "insurance_plans": [
+      "Alfa Odonto",
+      "Beta Saúde Bucal",
+      "Gama Dental"
+    ],
+    "insurance_note": "Com convênio, a cobertura depende do plano. Traga a carteirinha e um documento com foto. Os nomes de convênio desta clínica fictícia também são fictícios."
+  },
+  "faq": [
+    {
+      "question": "Tem estacionamento?",
+      "answer": "Não temos estacionamento próprio. Há um estacionamento conveniado na mesma rua, no número 98, com 1 hora grátis para pacientes."
+    },
+    {
+      "question": "Vocês atendem urgência ou dor forte?",
+      "answer": "Sim, em horário de funcionamento encaixamos urgências no mesmo dia, conforme a agenda. Fora do horário, procure um pronto-socorro odontológico. Em caso de inchaço no rosto, febre ou dificuldade para respirar ou engolir, procure um pronto-socorro imediatamente."
+    },
+    {
+      "question": "Qual é a política de cancelamento?",
+      "answer": "Pedimos aviso com pelo menos 24 horas de antecedência para cancelar ou remarcar, para liberar o horário para outro paciente. Não cobramos multa."
+    },
+    {
+      "question": "O que levar na primeira consulta?",
+      "answer": "Documento com foto, carteirinha do convênio (se tiver) e exames ou radiografias recentes, se você tiver."
+    },
+    {
+      "question": "A clínica tem acessibilidade?",
+      "answer": "Sim. A clínica fica no térreo, com rampa na entrada e banheiro adaptado."
+    },
+    {
+      "question": "Vocês fazem aparelho ortodôntico ou implante?",
+      "answer": "No momento não fazemos aparelho ortodôntico nem implantes. Na consulta de avaliação podemos indicar um especialista de confiança."
+    },
+    {
+      "question": "Atendem gestantes?",
+      "answer": "Sim. Avise na hora de agendar que está grávida e, se possível, traga a liberação do seu obstetra."
+    }
+  ]
+}
