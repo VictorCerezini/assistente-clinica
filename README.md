@@ -20,6 +20,8 @@ A assistente, chamada Aurora, conversa com pacientes pelo chat do site e pelo Wh
 
 ## Veja funcionando
 
+**[Demonstração online](https://assistente-clinica-na1b.onrender.com)**: o site da clínica e o [simulador de WhatsApp](https://assistente-clinica-na1b.onrender.com/whatsapp). Por enquanto ela roda sem IA, então o chat dá sempre a mesma resposta. O painel da clínica é privado: peça a senha. No plano gratuito, a primeira visita pode levar cerca de 1 minuto.
+
 ▶ **[Vídeo de 1 minuto](docs/demo.mp4)**: um paciente marca uma consulta pelo site, outro pede um atendente pelo WhatsApp e a equipe responde pelo painel.
 
 | Chat do site | WhatsApp (simulação) | Painel da clínica |
@@ -121,7 +123,7 @@ O projeto já vem pronto para o plano gratuito do [Render](https://render.com), 
    - `ANTHROPIC_API_KEY`: uma chave criada no [Claude Console](https://platform.claude.com/) (a conta precisa ter crédito). Sem IA, ela não é usada;
    - `ADMIN_PASSWORD`: a senha do painel.
 4. Espere o primeiro deploy e abra o endereço que o Render mostrar (`https://<nome>.onrender.com`).
-5. Entre no painel e abra `/api/admin/request-info`. Veja qual cabeçalho mostra o seu IP e coloque o nome dele em `CLIENT_IP_HEADER` (no Render, em **Environment**). Assim o limite por visitante e o bloqueio de login funcionam direito.
+5. O `render.yaml` já define `CLIENT_IP_HEADER=cf-connecting-ip`, porque o Render passa as visitas pela Cloudflare. Assim o limite por visitante e o bloqueio de login funcionam direito. Para conferir, entre no painel e abra `/api/admin/request-info`: `visitor_key_used_for_limits` deve mostrar o seu IP.
 
 Como o plano gratuito funciona:
 

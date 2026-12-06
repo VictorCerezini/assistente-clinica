@@ -37,9 +37,11 @@ services:
         generateValue: true
       - key: ADMIN_COOKIE_SECURE
         value: "true"
-      # CLIENT_IP_HEADER (which header holds the visitor's IP) is added after the
-      # first deploy: log in to the panel, open /api/admin/request-info and use
-      # the header that shows your own IP.
+      # Which header holds the visitor's IP. Render's traffic comes through
+      # Cloudflare, which sets CF-Connecting-IP (checked on the live site with
+      # /api/admin/request-info, December 2026).
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip
       - key: WHATSAPP_SIMULATOR
         value: "true"
       # Fill a fresh database with example chats, so the panel isn't empty.

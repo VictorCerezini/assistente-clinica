@@ -20,6 +20,8 @@ The assistant, Aurora, talks to patients through the website chat and WhatsApp: 
 
 ## See it working
 
+**[Live demo](https://assistente-clinica-na1b.onrender.com)**: the clinic's website and the [WhatsApp simulator](https://assistente-clinica-na1b.onrender.com/whatsapp). For now it runs without AI, so the chat always gives the same reply. The clinic panel is private: ask for the password. On the free plan, the first visit can take about a minute.
+
 ▶ **[1-minute video](docs/demo.mp4)** (captions in Portuguese): one patient books a visit on the website, another asks for a person on WhatsApp, and the staff replies from the panel.
 
 | Website chat | WhatsApp (simulator) | Clinic panel |
@@ -121,7 +123,7 @@ The project is ready for [Render](https://render.com)'s free plan, with the `Doc
    - `ANTHROPIC_API_KEY`: a key made in the [Claude Console](https://platform.claude.com/) (the account needs credit). Without AI it isn't used;
    - `ADMIN_PASSWORD`: the panel password.
 4. Wait for the first deploy and open the address Render shows (`https://<name>.onrender.com`).
-5. Log in to the panel and open `/api/admin/request-info`. See which header shows your IP and put its name in `CLIENT_IP_HEADER` (on Render, under **Environment**). That way the per-visitor limit and the login lockout work properly.
+5. `render.yaml` already sets `CLIENT_IP_HEADER=cf-connecting-ip`, because Render's traffic comes through Cloudflare. That way the per-visitor limit and the login lockout work properly. To check, log in to the panel and open `/api/admin/request-info`: `visitor_key_used_for_limits` should show your IP.
 
 How the free plan behaves:
 
