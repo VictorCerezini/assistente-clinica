@@ -88,7 +88,7 @@ class Settings:
     def from_env(cls) -> "Settings":
         load_dotenv(ROOT / ".env")
         return cls(
-            llm_provider=os.getenv("LLM_PROVIDER", "claude").strip().lower(),
+            llm_provider=(os.getenv("LLM_PROVIDER") or "claude").strip().lower(),
             claude_model=os.getenv("CLAUDE_MODEL", "claude-opus-5-5").strip(),
             claude_effort=os.getenv("CLAUDE_EFFORT", "low").strip().lower(),
             daily_message_limit=_int("DAILY_MESSAGE_LIMIT", 300),

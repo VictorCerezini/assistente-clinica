@@ -9,8 +9,9 @@ from ..tools import ToolSpec
 from .base import ExecuteTool, LLMError, TurnResult
 
 DEMO_REPLY = (
-    "Olá! Este é o modo de demonstração sem IA, então eu só sei dar esta resposta. "
-    "Para conversar de verdade, configure a chave da API no arquivo .env."
+    "Olá! Esta demonstração está funcionando sem IA no momento, então eu só consigo dar esta resposta. "
+    "Para ver a Aurora conversando de verdade, marcando consultas e chamando a equipe, "
+    "assista ao vídeo do projeto em github.com/VictorCerezini/assistente-clinica."
 )
 
 

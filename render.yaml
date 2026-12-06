@@ -13,8 +13,10 @@ services:
     region: virginia
     healthCheckPath: /api/health
     envVars:
+      # Asked for at creation and then kept in the dashboard (Render's syncs leave
+      # it alone): "claude" for the real AI, "fake" to start without AI.
       - key: LLM_PROVIDER
-        value: claude
+        sync: false
       - key: CLAUDE_MODEL
         value: claude-haiku-5-5
       - key: CLAUDE_EFFORT

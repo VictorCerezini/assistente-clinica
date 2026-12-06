@@ -116,7 +116,10 @@ The project is ready for [Render](https://render.com)'s free plan, with the `Doc
 
 1. Put the code in a GitHub repository of your own.
 2. On Render, go to **New > Blueprint** and pick the repository.
-3. Render asks for two values, which stay on Render only: `ANTHROPIC_API_KEY` (a key made in the [Claude Console](https://platform.claude.com/)) and `ADMIN_PASSWORD` (the panel password).
+3. Render asks for three values, which stay on Render only:
+   - `LLM_PROVIDER`: `claude` for the real AI, or `fake` to start without AI (the chat always gives the same reply);
+   - `ANTHROPIC_API_KEY`: a key made in the [Claude Console](https://platform.claude.com/) (the account needs credit). Without AI it isn't used;
+   - `ADMIN_PASSWORD`: the panel password.
 4. Wait for the first deploy and open the address Render shows (`https://<name>.onrender.com`).
 5. Log in to the panel and open `/api/admin/request-info`. See which header shows your IP and put its name in `CLIENT_IP_HEADER` (on Render, under **Environment**). That way the per-visitor limit and the login lockout work properly.
 
@@ -125,6 +128,8 @@ How the free plan behaves:
 - The site sleeps after 15 minutes without visits. The next visit waits about a minute.
 - Nothing is kept: chats, bookings and panel edits start over at each restart. With `SEED_DEMO=true`, the example chats come back at each start.
 - The message limits (`DAILY_MESSAGE_LIMIT` and the others) set the most the API can cost per day.
+
+To turn the AI on later: on Render, under **Environment**, put the key in `ANTHROPIC_API_KEY`, change `LLM_PROVIDER` to `claude` and save. Render restarts the site with the new values.
 
 It also runs on any service that takes Docker:
 
